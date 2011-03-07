@@ -65,3 +65,5 @@ class Person < ActiveRecord::Base
   validates_email :email
 end
 ```
+
+Client Side Validations will apply the new validator and validate your forms as needed.
