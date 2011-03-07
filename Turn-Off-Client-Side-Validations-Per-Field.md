@@ -1,7 +1,7 @@
 # Turn Off Client Side Validations Per Field
 If you want to turn off validations for a particular form field it is very simple.
 
-Let's assume you have a Person model with validations on the fields :name, :email and :url.
+Let's assume you have a Person model with validations on the fields `:name`, `:email` and `:url`.
 ```erb
 <%= form_for @person, :validate => true do |person| -%>
   <%= person.text_field :name -%>
@@ -10,4 +10,4 @@ Let's assume you have a Person model with validations on the fields :name, :emai
 <% end -%>
 ```
 
-In the above example the :name and :url fields will perform client side validations but the :email field will not because the :validate => false option was passed.
+In the above example the `:name` and `:url` fields will perform client side validations but the `:email` field will not because the `:validate => false` option was passed.
