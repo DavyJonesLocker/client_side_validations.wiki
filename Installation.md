@@ -1,6 +1,6 @@
 # Installation
 
-In your Gemfile just add the gem:
+In your `Gemfile` just add the gem:
 ```ruby
 gem 'client_side_validations', '~> 3.0.0'
 ```
