@@ -3,3 +3,4 @@
 * **[[Custom Validators]]**
 * **[[Error Rendering]]**
 * **[[Simple Form]]**
+* **[[Prototype.js]]**
