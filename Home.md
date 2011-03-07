@@ -1,4 +1,4 @@
 # Client Side Validations
-* [[Installation]]
-* [[Custom Validators]]
-* [[Error Rendering]]
+* **[[Installation]]**
+* **[[Custom Validators]]**
+* **[[Error Rendering]]**
