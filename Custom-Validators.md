@@ -39,6 +39,8 @@ Finally we need to add a the client side validator. This can be done by hooking 
 // Note: this style of how to write the custom validators for the client side will likely change over time.
 // Refer back to this wiki in the future.
 clientSideValidations.validator['email'] = function(validator, selector) {
+  // The validator variable is a JSON Object
+  // The selector variable is a jQuery Object
   // Your validator code goes in here
   if (!/^([^@\s]+)@((?:[-a-z0-9]+\.)+[a-z]{2,})$/i.test(selector.val())) {
     // When the value fails to pass validation you need to return the error message.
