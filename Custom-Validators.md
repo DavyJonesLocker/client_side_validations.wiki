@@ -39,18 +39,11 @@ Finally we need to add a the client side validator. This can be done by hooking 
 // Note: this style of how to write the custom validators for the client side will likely change over time.
 // Refer back to this wiki in the future.
 clientSideValidations.validator['email'] = function(validator, selector) {
-  // These first two conditionals are required for supporting the :allow_blank option
-  if (message = this.presence(validator, selector) && validator.allow_blank == true) {
-    return;
-  } else if (message) {
-    return message;
-  } else {
-    // Your validator code goes in here
-    if (!/^([^@\s]+)@((?:[-a-z0-9]+\.)+[a-z]{2,})$/i.test(selector.val())) {
-      // When the value fails to pass validation you need to return the error message.
-      // It can be derived from validator.message
-      return validator.message;
-    }
+  // Your validator code goes in here
+  if (!/^([^@\s]+)@((?:[-a-z0-9]+\.)+[a-z]{2,})$/i.test(selector.val())) {
+    // When the value fails to pass validation you need to return the error message.
+    // It can be derived from validator.message
+    return validator.message;
   }
 }
 ```
