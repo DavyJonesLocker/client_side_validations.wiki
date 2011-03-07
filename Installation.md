@@ -10,7 +10,7 @@ After the gem is installed you'll want to run the generator
 > rails generate client_side_validations:install
 ```
 
-Two files will be create in your app:
+Two files will be added to your app:
 
 * config/initializers/client_side_validations.rb
 * public/javascripts/client-side-validations.rb
