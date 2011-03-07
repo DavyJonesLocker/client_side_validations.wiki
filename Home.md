@@ -1,3 +1,3 @@
 # Client Side Validations
-[[Custom Validators]]
-[[Error Rendering]]
+*[[Custom Validators]]
+*[[Error Rendering]]
