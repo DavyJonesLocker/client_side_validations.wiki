@@ -2,7 +2,7 @@
 
 Client Side Validations supports the use of custom validators in Rails 3. This following is an example for creating a custom validator that validates the format of email addresses.
 
-Let's say you have several models that all have email fields and you are validating the format of that email address on each one. This is a common validation and could probably benefit from a custom validator. We're going to put the validator into config/initializers/email_validator.rb
+Let's say you have several models that all have email fields and you are validating the format of that email address on each one. This is a common validation and could probably benefit from a custom validator. We're going to put the validator into `config/initializers/email_validator.rb`
 
 ```ruby
 # config/initializers/email_validator.rb
@@ -22,7 +22,7 @@ module ActiveModel::Validations::HelperMethods
 end
 ```
 
-Next we need to add the error message to the Rails i18n file: config/locales/en.yml
+Next we need to add the error message to the Rails i18n file `config/locales/en.yml`
 
 ```yaml
 # config/locales/en.yml
@@ -32,7 +32,7 @@ en:
       email: "Not an email address"
 ```
 
-Finally we need to add a the client side validator. This can be done by hooking into the clientSideValidations.validator object. Create a new file: public/javascripts/client-side-custom-validators.js
+Finally we need to add a the client side validator. This can be done by hooking into the `clientSideValidations.validator` object. Create a new file `public/javascripts/client-side-custom-validators.js`
 
 ```javascript
 // public/javascripts/client-side-custom-validators.js
