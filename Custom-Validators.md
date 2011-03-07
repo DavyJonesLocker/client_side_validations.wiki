@@ -1,6 +1,6 @@
 # Custom Validators
 
-Client Side Validations supports the use of custom validators in Rails 3. This will guide you to creating a custom validator that validates the format of email addresses.
+Client Side Validations supports the use of custom validators in Rails 3. This following is an example for creating a custom validator that validates the format of email addresses.
 
 Let's say you have several models that all have email fields and you are validating the format of that email address on each one. This is a common validation and could probably benefit from a custom validator. We're going to put the validator into config/initializers/email_validator.rb
 
