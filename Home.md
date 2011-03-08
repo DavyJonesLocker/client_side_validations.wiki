@@ -1,6 +1,6 @@
 # Client Side Validations
 * **[[Installation]]**
-* **[Usage]]**
+* **[[Usage]]**
 * **[[Custom Validators]]**
 * **[[Error Rendering]]**
 * **[[Simple Form]]**
