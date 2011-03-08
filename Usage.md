@@ -5,7 +5,7 @@ To start using `client_side_validations` you need to be using [jQuery](http://jq
 <%= javascript_include_tag 'jquery', 'rails' 'client-side-validations' -%>
 ```
 
-2. Tell the a given form that you want to turn on validations
+2. Tell form that you want to turn on validations
 ```erb
 <%= form_for @person, :validate => true do |person| -%>
 ```
