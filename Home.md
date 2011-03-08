@@ -3,6 +3,6 @@
 * **[[Usage]]**
 * **[[Custom Validators]]**
 * **[[Error Rendering]]**
-* **[[Simple Form]]**
+* **[[simple_form]]**
 * **[[Prototype.js]]**
 * **[[Turn Off Client Side Validations Per Field]]**
