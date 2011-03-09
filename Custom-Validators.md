@@ -32,7 +32,7 @@ en:
       email: "Not an email address"
 ```
 
-Finally we need to add a the client side validator. This can be done by hooking into the `clientSideValidations.validator` object. Create a new file `public/javascripts/client-side-custom-validators.js`
+Finally we need to add a client side validator. This can be done by hooking into the `clientSideValidations.validator` object. Create a new file `public/javascripts/client-side-custom-validators.js`
 
 ```javascript
 // public/javascripts/client-side-custom-validators.js
