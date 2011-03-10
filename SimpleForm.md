@@ -1,0 +1,12 @@
+# SimpleForm
+[SimpleForm](https://github.com/plataformatec/simple_form) is supported. However there is a load order issue. You must require the `ClientSideValidations` gem before the `SimpleForm` gem. Other than that everything works the same.
+
+By default `SimpleForm` enables [HTML5 Form Validations](http://diveintohtml5.org/forms.html) and these conflict with the `ClientSideValidations`. `ClientSideValidations` will turn these off if a given form is told to use `ClientSideValidations`.
+
+So this begs the question: If `SimpleForm` enables HTML5 Form Validations by default why use `ClientSideValidations` at all? Several reasons:
+
+1. HTML5 Form Validations are not supported by very many browsers yet. And even in the browsers that do support them they are not 100% supported. The market is getting better, we're just not there yet.
+
+2. You cannot style HTML5 Form Validations. The look and behavior is decided by the browser with little to no control. `ClientSideValidations` strives to render the errors in the same way the server would render them on form submission.
+
+3. There are missing validations. For example, there is no way to validate by uniqueness with HTML5 Form Validations.
