@@ -1,0 +1,1 @@
+`ClientSideValidations` supports `Formtastic`. There is a load order issue, `ClientSideValidations` needs to be required before `Formtastc`.
