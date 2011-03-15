@@ -13,6 +13,6 @@ After the gem is installed you'll want to run the generator
 Two files will be added to your app:
 
 * config/initializers/client_side_validations.rb
-* public/javascripts/client-side-validations.rb
+* public/javascripts/client-side-validations.js
 
 Any time you update the Client Side Validations gem it is recommended that the install generator be run. `client-side-validations.js` is a file that will probably see a lot of change.
