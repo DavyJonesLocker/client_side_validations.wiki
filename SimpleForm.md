@@ -1,5 +1,5 @@
 # SimpleForm
-[SimpleForm](https://github.com/plataformatec/simple_form) is supported. However there is a load order issue. You must require the `ClientSideValidations` gem before the `SimpleForm` gem. Other than that everything works the same.
+[SimpleForm](https://github.com/plataformatec/simple_form) is supported.
 
 Example:
 ```erb
