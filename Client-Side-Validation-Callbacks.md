@@ -19,7 +19,7 @@ All form callbacks will receive the form in a jQuery object as the first paramat
 
 Here is an example callback for sliding out the error message when the validation fails then sliding it back in when the validation passes:
 ```javascript
-// This will require 'jquery-ui.js'
+// You will need to require 'jquery-ui' for this to work
 // public/javascripts/client-side-validations-callbacks.js
 clientSideValidations.elementValidateFail = function(element, message) {
   element.parent().find('.message').hide().show('slide', {direction: "left", easing: "easeOutBounce"}, 1000);
@@ -44,4 +44,4 @@ div.field_with_errors div.ui-effects-wrapper {
 }
 ```
 
-Uncomment the ActionView::Base.field_error_pro in `config/initializers/client_side_validations.rb`
+Uncomment the ActionView::Base.field_error_proc override in `config/initializers/client_side_validations.rb`
