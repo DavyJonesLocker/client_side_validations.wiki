@@ -67,3 +67,9 @@ end
 ```
 
 Client Side Validations will apply the new validator and validate your forms as needed.
+
+## Remote Validators
+If you are creating a remote validator the Ajax should be non-async and you need to add the validator name to the clientSideValidations.remoteValidators array:
+```javascript
+clientSideValidations.remoteValidators.push('name');
+```
