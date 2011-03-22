@@ -44,4 +44,4 @@ div.field_with_errors div.ui-effects-wrapper {
 }
 ```
 
-Uncomment the ActionView::Base.field_error_proc override in `config/initializers/client_side_validations.rb`
+Finally uncomment the ActionView::Base.field_error_proc override in `config/initializers/client_side_validations.rb`
