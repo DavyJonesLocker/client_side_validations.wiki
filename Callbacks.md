@@ -1,4 +1,4 @@
-# Client Side Validation Callbacks
+# Callbacks
 
 `ClientSideValidations` will run callbacks based upon the state of the element or form. The following callbacks are supported:
 
