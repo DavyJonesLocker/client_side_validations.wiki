@@ -22,7 +22,7 @@ Here is an example callback for sliding out the error message when the validatio
 // You will need to require 'jquery-ui' for this to work
 // public/javascripts/client-side-validations-callbacks.js
 clientSideValidations.elementValidateFail = function(element, message) {
-  element.parent().find('.message').hide().show('slide', {direction: "left", easing: "easeOutBounce"}, 1000);
+  element.parent().find('.message').hide().show('slide', {direction: "left", easing: "easeOutBounce"}, 500);
 }
 
 clientSideValidations.elementValidatePass = function(element, callback) {
