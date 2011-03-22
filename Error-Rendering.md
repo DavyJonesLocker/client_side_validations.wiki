@@ -14,7 +14,7 @@ And wrap it like:
 <div class="field_with_errors"><input id="person_name" name="person[name]" type="text"></div>
 ```
 
-You can then apply styles to any `div.field_with_errors` selectors.
+You can then apply styles to any `div.field_with_errors` elements.
 
 However, by default Rails does not include the error messages. Most people are used to using the [error_messages_on](https://github.com/rails/dynamic_form/blob/master/lib/action_view/helpers/dynamic_form.rb#L135-240) method from [dynamic_form](https://github.com/rails/dynamic_form). **Client Side Validations does not and never will support a solution similar to error_messages_for.** If you want to render the error messages you should modify `ActionView::Base.field_error_proc`
 
