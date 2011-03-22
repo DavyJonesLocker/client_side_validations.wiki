@@ -26,8 +26,8 @@ clientSideValidations.elementValidateFail = function(element, message) {
 }
 
 clientSideValidations.elementValidatePass = function(element, callback) {
-  // Take note how we're passing the callback to the hide method so it is run after the
-  // animation is complete.
+  // Take note how we're passing the callback to the hide() 
+  // method so it is run after the animation is complete.
   element.parent().find('.message').hide('slide', {direction: "left"}, 500, callback);
 }
 ```
