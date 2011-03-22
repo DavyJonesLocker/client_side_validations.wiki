@@ -39,7 +39,9 @@ clientSideValidations.elementValidatePass = function(element, callback) {
   padding: 2px 5px;
 }
 
-div.error_field div.ui-effects-wrapper {
+div.field_with_errors div.ui-effects-wrapper {
   display: inline-block !important;
 }
 ```
+
+Uncomment the ActionView::Base.field_error_pro in `config/initializers/client_side_validations.rb`
