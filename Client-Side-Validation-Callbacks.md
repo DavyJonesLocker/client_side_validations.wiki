@@ -32,7 +32,7 @@ clientSideValidations.elementValidatePass = function(element, callback) {
 }
 ```
 ```css
-// public/stylesheets/application.css
+/* public/stylesheets/application.css */
 .message {
   background-color: red;
   border-bottom-right-radius: 5px 5px;
