@@ -36,8 +36,6 @@ Finally we need to add a client side validator. This can be done by hooking into
 
 ```javascript
 // public/javascripts/rails.validations.custom.js
-// Note: this style of how to write the custom validators for the client side will likely change over time.
-// Refer back to this wiki in the future.
 
 // The validator variable is a JSON Object
 // The selector variable is a jQuery Object
