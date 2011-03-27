@@ -32,16 +32,16 @@ en:
       email: "Not an email address"
 ```
 
-Finally we need to add a client side validator. This can be done by hooking into the `clientSideValidations.validator` object. Create a new file `public/javascripts/client-side-custom-validators.js`
+Finally we need to add a client side validator. This can be done by hooking into the `clientSideValidations.validator` object. Create a new file `public/javascripts/rails.validations.custom.js`
 
 ```javascript
-// public/javascripts/client-side-custom-validators.js
+// public/javascripts/rails.validations.custom.js
 // Note: this style of how to write the custom validators for the client side will likely change over time.
 // Refer back to this wiki in the future.
 
 // The validator variable is a JSON Object
 // The selector variable is a jQuery Object
-clientSideValidations.validators['email'] = function(validator, element) {
+clientSideValidations.validators.local['email'] = function(validator, element) {
   // Your validator code goes in here
   if (!/^([^@\s]+)@((?:[-a-z0-9]+\.)+[a-z]{2,})$/i.test(element.val())) {
     // When the value fails to pass validation you need to return the error message.
@@ -54,7 +54,7 @@ clientSideValidations.validators['email'] = function(validator, element) {
 Don't forget to include your new javscript file
 
 ```erb
-<%= javascript_include_tag 'jquery', 'client-side-validations', 'client-side-custom-validators' -%>
+<%= javascript_include_tag 'jquery', 'rails.validations', 'rails.validations.custom' -%>
 ```
 
 That's it! Now you can use the custom validator as you would any other validator in your model
@@ -69,7 +69,4 @@ end
 Client Side Validations will apply the new validator and validate your forms as needed.
 
 ## Remote Validators
-If you are creating a remote validator the Ajax should be non-async and you need to add the validator name to the clientSideValidations.remoteValidators array:
-```javascript
-clientSideValidations.remoteValidators.push('name');
-```
+If you are creating a remote validator the Ajax should be non-async and you need to add the validator name to `clientSideValidations.validators.remote` instead of `clientSideValidations.validators.local`
