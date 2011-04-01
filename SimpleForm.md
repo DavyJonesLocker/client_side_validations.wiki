@@ -32,4 +32,4 @@ clientSideValidations.callbacks.element.after = function(element, eventData) {
 
 In this case it just place the error span above the input element.
 
-**Note**: I've hardcoded the wrapper and error element selectors because there is no access to the settings object. It would be nice to have the object available in `clientSideValidations.settings`
+**Note**: It would be nice to have the settings object available in `clientSideValidations.settings` or pass it somehow to the callback functions.
