@@ -22,7 +22,11 @@ If you want to change the position of the error element you can do something lik
 
 ```javascript
 clientSideValidations.callbacks.element.after = function(element, eventData) {
-  element.parent('div.input').find('span.error').insertBefore(element);
+  var settings = window[element.parents('form').attr('id')];
+  element
+    .parent(settings.wrapper_tag)
+      .find(settings.error_tag + '.' + settings.error_class)
+        .insertBefore(element);
 }
 ```
 
