@@ -15,3 +15,15 @@ So this begs the question: If `SimpleForm` enables HTML5 Form Validations by def
 2. You cannot style HTML5 Form Validations. The look and behavior is decided by the browser with little to no control. `ClientSideValidations` strives to render the errors in the same way the server would render them on form submission.
 
 3. There are missing validations. For example, there is no way to validate by uniqueness with HTML5 Form Validations.
+
+## Change error message position
+
+If you want to change the position of the error element you can do the following: 
+
+```javascript
+clientSideValidations.callbacks.element.after = function(element, eventData) {
+  element.parent('div.input').find('span.error').insertBefore(element);
+}
+```
+
+**Note**: I've hardcoded the wrapper and error element selector because there is no access to the settings object. It would be nice to have the object available in `clientSideValidations.settings`
