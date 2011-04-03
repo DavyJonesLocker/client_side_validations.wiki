@@ -7,7 +7,7 @@ Let's say you have several models that all have email fields and you are validat
 ```ruby
 # config/initializers/email_validator.rb
 class EmailValidator < ActiveModel::EachValidator
-  def validates_each(record, attr_name, value)
+  def validate_each(record, attr_name, value)
     unless value =~ /^([^@\s]+)@((?:[-a-z0-9]+\.)+[a-z]{2,})$/i
       record.errors.add(attr_name, :email, options.merge(:value => value))
     end
