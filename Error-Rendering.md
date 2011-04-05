@@ -4,13 +4,13 @@ Out of the box Client Side Validations will use `ActionView::Base.field_error_pr
 
 The default will take html such as:
 ```html
-<label form="person_name">Name</label>
+<label for="person_name">Name</label>
 <input id="person_name" name="person[name]" type="text">
 ```
 
 And wrap it like:
 ```html
-<div class="field_with_errors"><label form="person_name">Name</label></div>
+<div class="field_with_errors"><label for="person_name">Name</label></div>
 <div class="field_with_errors"><input id="person_name" name="person[name]" type="text"></div>
 ```
 
@@ -31,7 +31,7 @@ end
 
 Restart your web server and now you'll get fields wrapped like this:
 ```html
-<div class="field_with_errors"><label form="person_name">Name</label></div>
+<div class="field_with_errors"><label for="person_name">Name</label></div>
 <div class="field_with_errors"><input id="person_name" name="person[name]" type="text"><label for="person_name">Error Message</label></div>
 ```
 
