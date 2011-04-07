@@ -9,3 +9,7 @@ To start using `client_side_validations` you need to be using [jQuery](http://jq
 ```erb
 <%= form_for @person, :validate => true do |person| -%>
 ```
+
+`ClientSideValidations` only works within the context of a form builder. So using the [form_tag](http://api.rubyonrails.org/classes/ActionView/Helpers/FormTagHelper.html#method-i-form_tag) method will not work.
+
+Also, while `ClientSideValidations` supports nested fields it will only work with the form builder's [fields_for](http://api.rubyonrails.org/classes/ActionView/Helpers/FormBuilder.html#method-i-fields_for) method, not the stand alone.
