@@ -15,7 +15,7 @@ In the above example the `:name` and `:url` fields will perform client side vali
 ## Individual Validators
 Only available in version 3.0.3+
 
-You might want to ignore certain validators for a particular input on a form but not all of the validators:
+You might want to ignore certain validators for a particular input on a form but not all of the validators. Assume the `:email` attribute has `presence`, `format` and `uniqueness` validators :
 ```erb
 <%= form_for @person, :validate => true do |person| -%>
   <%= person.text_field :name -%>
