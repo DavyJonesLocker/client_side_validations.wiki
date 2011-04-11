@@ -33,3 +33,11 @@ clientSideValidations.callbacks.element.after = function(element, eventData) {
 In this case it just place the error span above the input element.
 
 **Note**: It would be nice to have the settings object available in `clientSideValidations.settings` or pass it somehow to the callback functions.
+
+# Per input validation
+If you want to turn off the validation for a particular input you have to use the :input_html syntax for SimpleForm:
+```ruby
+= simple_form_for @user, :validate => true do |user|
+  = user.input :email
+  = user.input :username, :input_html { :validate => false }
+```
