@@ -11,3 +11,15 @@ Let's assume you have a Person model with validations on the fields `:name`, `:e
 ```
 
 In the above example the `:name` and `:url` fields will perform client side validations but the `:email` field will not because the `:validate => false` option was passed.
+
+## Individual Validators
+Only available in version 3.0.3+
+
+You might want to ignore certain validators for a particular input on a form but not all of the validators:
+```erb
+<%= form_for @person, :validate => true do |person| -%>
+  <%= person.text_field :name -%>
+  <%= person.text_field :email, :validate => { :presence => false, :uniqueness => false } -%>
+  <%= person.text_field :url -%>
+<% end -%>
+```
