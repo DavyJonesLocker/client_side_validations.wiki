@@ -6,10 +6,10 @@
 * `clientSideValidations.callbacks.element.before(element, eventData)`
 * `clientSideValidations.callbacks.element.fail(element, message, callback, eventData)`
 * `clientSideValidations.callbacks.element.pass(element, callback, eventData)`
-* `clientSideValidations.callbacks.form.after(element, eventData)`
-* `clientSideValidations.callbacks.form.before(element, eventData)`
-* `clientSideValidations.callbacks.form.fail(element, eventData)`
-* `clientSideValidations.callbacks.form.pass(element, eventData)`
+* `clientSideValidations.callbacks.form.after(form, eventData)`
+* `clientSideValidations.callbacks.form.before(form, eventData)`
+* `clientSideValidations.callbacks.form.fail(form, eventData)`
+* `clientSideValidations.callbacks.form.pass(form, eventData)`
 
 The names of the callbacks should be pretty straight forward. For example, `clientSideValidations.callbacks.form.fail` will be called if a form failed to validate. And `clientSideValidations.callbacks.element.before` will be called before that particular element's validations are run.
 
