@@ -14,6 +14,7 @@ You can turn off validations for a given fieldset by passing `:validate => false
   <%= user.submit 'Submit' %>
 <% end %>
 ```
+
 This can be used by any formbuilder:
 ```erb
 Formtastic
