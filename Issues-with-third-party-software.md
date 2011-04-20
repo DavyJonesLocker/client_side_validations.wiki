@@ -4,7 +4,7 @@
 
 A simple fact of the world. Pie is good. Some pies are even useful. like the [CSS3 PIE](http://css3pie.com): In a very unobtrusive way it manages to bring much of the icing of css3 to internet explorer. Drop shadows, rounded corners etc. etc.
 
-It can be used to good effect it in context with the client_side_validations gem. However…
+It can be used to good effect in context with the client_side_validations gem. However…
 
 When you put the two together something breaks. No useful error messages, no nothing. Just an 'Unexpected object' message and a discontented wail from the maladjusted Explorers (6,7 and 8 in IETester). It seems PIE is the possible culprit.
 
