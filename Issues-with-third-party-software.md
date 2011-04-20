@@ -8,7 +8,7 @@ It can be used to good effect in context with the client_side_validations gem. H
 
 When you put the two together something breaks. No useful error messages, no nothing. Just an 'Unexpected object' message and a discontented wail from the maladjusted Explorers (6,7 and 8 in IETester). It seems PIE is the possible culprit.
 
-One might speculate it has something to do with execution order. Since it is jQuery that fails, it might have something to do with the fact that rails.validations.js does a bunch of .live binds. Maybe they collide with the dom rewriting that PIE.htc executes? As said, yours truly has no clue, but thought it prudent to make you aware of it.
+One might speculate it has something to do with execution order. Since it is jQuery that fails, it might have something to do with the fact that [rails.validations.js](https://github.com/bcardarella/client_side_validations/blob/master/javascript/rails.validations.js) does a bunch of .live binds. Maybe they collide with the dom rewriting that PIE.htc executes? As said, yours truly has no clue, but thought it prudent to make you aware of it.
 
 **What to do?**
 
