@@ -16,8 +16,8 @@ You can turn off validations for a given fieldset by passing `:validate => false
 ```
 This can be used by any formbuilder:
 ```erb
-# Formtastic
+<!-- Formtastic -->
 <%= user.semantic_fields_for :address, :validate => false do |address| %>
-# SimpleForm
+<!-- SimpleForm -->
 <%= user.simple_fields_for :address, :validate => false do |address| %>
 ```
