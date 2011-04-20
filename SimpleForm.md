@@ -39,5 +39,5 @@ If you want to turn off the validation for a particular input you have to use th
 ```haml
 = simple_form_for @user, :validate => true do |user|
   = user.input :email
-  = user.input :username, :input_html { :validate => false }
+  = user.input :username, :input_html => { :validate => false }
 ```
