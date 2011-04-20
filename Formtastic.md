@@ -17,7 +17,7 @@ If you want to turn off the validation for an association you just create a fiel
 ```haml
 = semantic_form_for @user, :validate => true do |user|
   = user.input :email
-  = user.semantic_fields_for :address :validate => false do |address|
+  = user.semantic_fields_for :address, :validate => false do |address|
     =address.input :street # won't be validated regardless
     =address.input :city   # won't be validated regardless
 ```
