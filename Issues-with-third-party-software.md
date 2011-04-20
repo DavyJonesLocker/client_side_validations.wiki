@@ -12,8 +12,9 @@ One might speculate it has something to do with execution order. Since it is jQu
 
 **What to do?**
 
-It is recommended to use PIE in its behavior form by referencing the file pie.htc in one's stylesheets.
-Luckily, he kind author does provides a .js alternative.
+PIE's author recommends using PIE in its behavior form by referencing the file pie.htc in one's stylesheets.
+Luckily, he also does provides a .js alternative.
 
 Switching from using PIE.htc to PIE.js fixes the issue.
+
 One of the items on the [list of advantages](http://css3pie.com/documentation/pie-js/) to using PIE.js is that it is "...more easily integrated within JavaScript libraries.". I can attest to that, since I went from a broken to a working app. It is still unclear how or why, though. Maybe Jason Johnston, the author of PIE, would care to comment?
