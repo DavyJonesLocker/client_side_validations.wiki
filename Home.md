@@ -10,4 +10,5 @@
 * **[[Turn Off Client Side Validations Per Field]]**
 * **[[Callbacks]]**
 * **[[Issues with third party software]]**
+* **[jQuery Plugins]]**
 * **[[Demos]]**
