@@ -1,1 +1,3 @@
 `Client Side Validations` supports custom FormBuilders. More to come...
+
+(... Until then, feast your eyes on [this gist](https://gist.github.com/905804/359b5271e4de41224f960d035d1c268ae152eb28).)
