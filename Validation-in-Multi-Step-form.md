@@ -13,10 +13,10 @@ $("#NextButton").bind("click", function(e) {
       valid = false
     }
   });
-  // if any of the inputs are invalid we want to disrupt the click event
   if(valid){
     //code to go to next step
   }
+  // if any of the inputs are invalid we want to disrupt the click event
   return valid;
 });
 ```
