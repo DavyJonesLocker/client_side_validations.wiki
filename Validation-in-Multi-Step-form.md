@@ -16,6 +16,7 @@ $("#NextButton").bind("click", function(e) {
   // if any of the inputs are invalid we want to disrupt the click event
   if(valid){
     //code to go to next step
-  }         
+  }
+  return valid;
 });
 ```
