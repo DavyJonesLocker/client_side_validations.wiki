@@ -8,8 +8,8 @@ $("#NextButton").bind("click", function(e) {
   // this will cycle through all visible inputs and attempt to valdate all of them.
   // if validations fail 'valid' is set to false
   $('[data-validate]:input:visible').each(function() {
-    var form = window[this.form.id];
-    if (!$(this).isValid(form.validators)) {
+    var settings = window[this.form.id];
+    if (!$(this).isValid(settings.validators)) {
       valid = false
     }
   });
