@@ -13,3 +13,4 @@
 * **[[jQuery Plugins]]**
 * **[[Demos]]**
 * **[[Validation in Multi Step Form]]**
+* **[[Registering your own custom form builder]]**
