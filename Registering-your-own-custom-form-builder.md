@@ -4,9 +4,9 @@ If you create a form builder and use that (let's say your inherited this `Custom
 
 If you don't register it, you'll get errors that has something to do with `clientSideValidations.formBuilders[settings.type]`.
 
-To register this `CustomFormBuilder`, you insert something like the following in the `rails.validations.js`:
+To register this `CustomFormBuilder`, you first need to add a new js file `rails.validations.customFormBuilders.js` and require it in your layout. Then simple add the following:
 
-```
+```js
   // ...
     'SimpleForm::FormBuilder': {
       // ...
