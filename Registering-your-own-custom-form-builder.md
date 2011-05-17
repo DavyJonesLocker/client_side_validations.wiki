@@ -4,7 +4,7 @@ If you create a form builder and use that (let's say your inherited this `Custom
 
 If you don't register it, you'll get errors that has something to do with `clientSideValidations.formBuilders[settings.type]`.
 
-To inherit this `CustomFormBuilder`, you insert something like the following:
+To register this `CustomFormBuilder`, you insert something like the following in the `rails.validations.js`:
 
 ```
   // ...
