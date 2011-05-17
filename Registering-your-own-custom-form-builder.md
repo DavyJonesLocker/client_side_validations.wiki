@@ -6,7 +6,7 @@ If you don't register it, you'll get errors that has something to do with `clien
 
 To register this `CustomFormBuilder`, you first need to add a new js file `rails.validations.customFormBuilders.js` and require it in your layout. Then simple add the following:
 
-```js
+```javascript
   // ...
     'SimpleForm::FormBuilder': {
       // ...
