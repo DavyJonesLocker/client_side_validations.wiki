@@ -23,7 +23,7 @@ Here is an example callback for sliding out the error message when the validatio
 // public/javascripts/rails.validations.callbacks.js
 clientSideValidations.callbacks.element.fail = function(element, message, callback) {
   callback();
-  if (element.data('valid') !=== false) {
+  if (element.data('valid') !== false) {
     element.parent().find('.message').hide().show('slide', {direction: "left", easing: "easeOutBounce"}, 500);
   }
 }
