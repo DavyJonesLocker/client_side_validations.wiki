@@ -5,6 +5,7 @@
 * **[[Error Rendering]]**
 * **[[SimpleForm]]**
 * **[[Formtastic]]**
+* **[[NestedForm]]**
 * **[[Paperclip]]**
 * **[[Turn Off Client Side Validations Per Fieldset]]**
 * **[[Turn Off Client Side Validations Per Field]]**
