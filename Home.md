@@ -12,6 +12,6 @@
 * **[[Callbacks]]**
 * **[[Issues with third party software]]**
 * **[[jQuery Plugins]]**
-* **[[Demos]]**
+* **[[Sites using ClientSideValidations]]**
 * **[[Validation in Multi Step Form]]**
 * **[[Registering your own custom form builder]]**
