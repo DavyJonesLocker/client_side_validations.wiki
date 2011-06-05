@@ -1,6 +1,7 @@
 # Client Side Validations
 * **[[Installation]]**
 * **[[Usage]]**
+* **[[Sites using ClientSideValidations]]**
 * **[[Custom Validators]]**
 * **[[Error Rendering]]**
 * **[[SimpleForm]]**
@@ -12,6 +13,5 @@
 * **[[Callbacks]]**
 * **[[Issues with third party software]]**
 * **[[jQuery Plugins]]**
-* **[[Sites using ClientSideValidations]]**
 * **[[Validation in Multi Step Form]]**
 * **[[Registering your own custom form builder]]**
