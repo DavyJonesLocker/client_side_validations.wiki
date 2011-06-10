@@ -8,11 +8,4 @@ For the default Rails form helpers:
 <% end %>
 ```
 
-For SimpleForm:
-
-```erb
-<%= simple_form_for @user, :validate => true do |u| %>
-  <%= u.input :email, :input_html => {:validate => true} %>
-<% end %>
-```
-
+Please note the different synax if you are using [[SimpleForm]]` or [[Formtastic]].
