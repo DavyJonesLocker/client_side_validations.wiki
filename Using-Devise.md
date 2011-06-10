@@ -8,4 +8,4 @@ For the default Rails form helpers:
 <% end %>
 ```
 
-Please note the different synax if you are using [[SimpleForm]]` or [[Formtastic]].
+Please note the different synax if you are using [[SimpleForm]] or [[Formtastic]].
