@@ -18,4 +18,6 @@ Uncaught SyntaxError: Invalid regular expression: /^(?-mix:[A-Za-z0-9\_][A-Za-z0
 
 To avoid this, use `#source` method of `Regexp` class on included variable:
 
-    validates :username, :format => {:with => /^#{USERNAME_REGEXP.source}$/ }
+```ruby
+validates :username, :format => {:with => /^#{USERNAME_REGEXP.source}$/ }
+```
