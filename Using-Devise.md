@@ -9,3 +9,5 @@ For the default Rails form helpers:
 ```
 
 Please note the different sytnax if you are using [[SimpleForm]] or [[Formtastic]].
+
+For using client_side_validations with devise forms displayed by alternate controllers, such as on your home page, [see here](https://github.com/plataformatec/devise/wiki/How-To:-Display-a-custom-sign_in-form-anywhere-in-your-app).
