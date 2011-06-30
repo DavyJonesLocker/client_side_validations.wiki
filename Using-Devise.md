@@ -12,7 +12,8 @@ Please note the different sytnax if you are using [[SimpleForm]] or [[Formtastic
 
 In addition to changing your form view, the default regular expression for matching emails that `Devise` uses is not compatible with Javascript. To fix the problem, you will have to roll your own regular expression for matching emails like this (notice the :email_regexp option that has been added to the default model):
 
-```erb
+```ruby
+# app/models/user.rb
 class User < ActiveRecord::Base
   # Include default devise modules. Others available are:
   # :token_authenticatable, :encryptable, :confirmable, :lockable, :timeoutable and :omniauthable
