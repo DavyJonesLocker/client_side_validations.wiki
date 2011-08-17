@@ -23,3 +23,5 @@ You might want to ignore certain validators for a particular input on a form but
   <%= person.text_field :url -%>
 <% end -%>
 ```
+
+Note that the above example applies to Rails' standard `:form_for` form helpers. Users of [[SimpleForm]] and [[Formtastic]] should use the `:input_html` option instead of `:validate`.
