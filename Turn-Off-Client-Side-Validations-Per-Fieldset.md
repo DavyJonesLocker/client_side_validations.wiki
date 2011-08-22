@@ -1,6 +1,7 @@
 # Turn Off Client Side Validations Per Fieldset
 
 You can turn off validations for a given fieldset by passing `:validate => false` for the nested resource.
+
 ```erb
 <%= form_for @user, :validate => true do |user| %>
   <%= user.label :email %>
@@ -16,9 +17,15 @@ You can turn off validations for a given fieldset by passing `:validate => false
 ```
 
 This can be used by any formbuilder:
-```erb
+
+
 Formtastic
+
+```erb
 <%= user.semantic_fields_for :address, :validate => false do |address| %>
+```
 SimpleForm
+
+```erb
 <%= user.simple_fields_for :address, :validate => false do |address| %>
 ```
