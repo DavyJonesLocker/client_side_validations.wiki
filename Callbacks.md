@@ -18,7 +18,8 @@ All element callbacks will receive the element in a jQuery object as the first p
 All form callbacks will receive the form in a jQuery object as the first paramater and the eventData object as the second paramater.
 
 Here is an example callback for sliding out the error message when the validation fails then sliding it back in when the validation passes:
-```javascript
+
+``` javascript
 // You will need to require 'jquery-ui' for this to work
 // public/javascripts/rails.validations.callbacks.js
 clientSideValidations.callbacks.element.fail = function(element, message, callback) {
@@ -34,7 +35,8 @@ clientSideValidations.callbacks.element.pass = function(element, callback) {
   element.parent().find('.message').hide('slide', {direction: "left"}, 500, callback);
 }
 ```
-```css
+
+``` css
 /* public/stylesheets/application.css */
 .message {
   background-color: red;
