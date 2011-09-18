@@ -27,3 +27,5 @@ end
 ```
 
 For using client_side_validations with devise forms displayed by alternate controllers, such as on your home page, [see here](https://github.com/plataformatec/devise/wiki/How-To:-Display-a-custom-sign_in-form-anywhere-in-your-app).
+
+see more information here : http://stackoverflow.com/questions/6012428/rails-3-client-side-validations-gem-and-devise-password-validations/6040520#6040520
