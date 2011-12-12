@@ -17,3 +17,4 @@
 * **[[Registering your own custom form builder]]**
 * **[[Using Devise]]**
 * **[[Variables in regexp]]**
+* **[[Common Gotchas]]**
