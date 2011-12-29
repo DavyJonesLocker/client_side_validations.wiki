@@ -18,3 +18,7 @@ Luckily, he also does provides a .js alternative.
 Switching from using PIE.htc to PIE.js fixes the issue.
 
 One of the items on the [list of advantages](http://css3pie.com/documentation/pie-js/) to using PIE.js is that it is "...more easily integrated within JavaScript libraries.". I can attest to that, since I went from a broken to a working app. It is still unclear how or why, though. Maybe Jason Johnston, the author of PIE, would care to comment?
+
+**Success stories, though**
+
+Vlad Bokov aka razum2um: i'm actually using PIE.htc 1.0beta5. there are some problems within IETester, but it rus normally on native IE's 7-9
