@@ -21,4 +21,6 @@ One of the items on the [list of advantages](http://css3pie.com/documentation/pi
 
 **Success stories, though**
 
-Vlad Bokov aka razum2um: i'm actually using PIE.htc 1.0beta5. there are some problems within IETester, but it rus normally on native IE's 7-9
+Vlad Bokov aka razum2um: 
+
+i'm actually using PIE.htc 1.0beta5. there are some problems within IETester, but it runs normally on native IE's 7-9
