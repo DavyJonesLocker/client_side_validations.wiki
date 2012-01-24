@@ -6,4 +6,4 @@
 
 ## FormBuilders
 * [Formtastic](https://github.com/dockyard/client_side_validations-formtastic)
-* [SimpleForm](https://github.com/dockyard/client_side_validations-SimpleForm)
+* [simple_form](https://github.com/dockyard/client_side_validations-simple_form)
