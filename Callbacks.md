@@ -13,9 +13,9 @@
 
 The names of the callbacks should be pretty straight forward. For example, `clientSideValidations.callbacks.form.fail` will be called if a form failed to validate. And `clientSideValidations.callbacks.element.before` will be called before that particular element's validations are run.
 
-All element callbacks will receive the element in a jQuery object as the first paramater and the eventData object as the second paramater. `clientSideValidations.callbacks.element.fail()` will receive the message of the failed validation as the second paramater, the callback for adding the error fields as the third and the eventData object as the third. `clientSideValidations.elementValidatePass()` will receive the callback for removing the error fields. The error field callbacks must be run in your custom callback in some fashion. (either after a blocking event or as a callback for another event, such as an animation)
+All element callbacks will receive the element in a jQuery object as the first parameter and the eventData object as the second parameter. `clientSideValidations.callbacks.element.fail()` will receive the message of the failed validation as the second parameter, the callback for adding the error fields as the third and the eventData object as the third. `clientSideValidations.elementValidatePass()` will receive the callback for removing the error fields. The error field callbacks must be run in your custom callback in some fashion. (either after a blocking event or as a callback for another event, such as an animation)
 
-All form callbacks will receive the form in a jQuery object as the first paramater and the eventData object as the second paramater.
+All form callbacks will receive the form in a jQuery object as the first parameter and the eventData object as the second parameter.
 
 Here is an example callback for sliding out the error message when the validation fails then sliding it back in when the validation passes:
 
