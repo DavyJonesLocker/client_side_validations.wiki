@@ -1,4 +1,4 @@
-# Devise password confirmation fix
+# Devise password confirmation
 When using Devise you might notice that if you are editing a user's password the client side validation isn't working for the confirmation field, but only is when creating a new user.
 
 The expected behaviour is that any form with `:password_confirmation` in it shows an error when the two password fields don't match up. This only works in the registration form of Devise however, even when you add `:validate => true` to the field. (Which you should have done either way, otherwise this solution won't work either).
