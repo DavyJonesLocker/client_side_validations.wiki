@@ -17,4 +17,5 @@
 * **[[Registering your own custom form builder]]**
 * **[[Using Devise]]**
 * **[[Variables in regexp]]**
+* **[[Devise password confirmation]]**
 * **[[Common Gotchas]]**
