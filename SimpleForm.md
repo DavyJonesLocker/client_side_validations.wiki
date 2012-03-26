@@ -1,5 +1,5 @@
 # SimpleForm
-[SimpleForm](https://github.com/plataformatec/simple_form) is supported.
+[SimpleForm](https://github.com/plataformatec/simple_form) is supported. (WARNING: Only versions < 2.0 are supported at the moment.)
 
 Example:
 ```erb
