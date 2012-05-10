@@ -33,14 +33,14 @@ en:
       email: "Not an email address"
 ```
 
-Finally we need to add a client side validator. This can be done by hooking into the `clientSideValidations.validator` object. Create a new file `public/javascripts/rails.validations.custom.js`
+Finally we need to add a client side validator. This can be done by hooking into the `ClientSideValidations.validator` object. Create a new file `public/javascripts/rails.validations.custom.js`
 
 ```javascript
 // public/javascripts/rails.validations.custom.js
 
 // The validator variable is a JSON Object
 // The selector variable is a jQuery Object
-clientSideValidations.validators.local['email'] = function(element, options) {
+ClientSideValidations.validators.local['email'] = function(element, options) {
   // Your validator code goes in here
   if (!/^([^@\s]+)@((?:[-a-z0-9]+\.)+[a-z]{2,})$/i.test(element.val())) {
     // When the value fails to pass validation you need to return the error message.
