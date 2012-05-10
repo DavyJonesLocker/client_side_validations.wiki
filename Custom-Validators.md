@@ -96,10 +96,10 @@ en:
       zipcode: "Not a valid US zip code"
 ```
 
-And let's add the Javascript validator. Because this will be remote validator we need to add it to `clientSideValidations.validators.remote`:
+And let's add the Javascript validator. Because this will be remote validator we need to add it to `ClientSideValidations.validators.remote`:
 
 ```javascript
-clientSideValidations.validators.remote['zipcode'] = function(element, options) {
+ClientSideValidations.validators.remote['zipcode'] = function(element, options) {
   if ($.ajax({
     url: '/validators/zipcode.json',
     data: { id: element.val() },
