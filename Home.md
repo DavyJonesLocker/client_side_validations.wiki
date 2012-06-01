@@ -19,3 +19,4 @@
 * **[[Variables in regexp]]**
 * **[[Devise password confirmation]]**
 * **[[Common Gotchas]]**
+* **[[Validating dynamically added forms]]**
