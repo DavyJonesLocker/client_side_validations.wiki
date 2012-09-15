@@ -3,9 +3,9 @@ Basically, on click of next button, perform validation on each of the visible fo
 
 ```javascript
 $("#NextButton").bind("click", function(e) {
-  //If the form is valid then go to next else dont
+  //If the form is valid then go to next else don't
   var valid = true;
-  // this will cycle through all visible inputs and attempt to valdate all of them.
+  // this will cycle through all visible inputs and attempt to validate all of them.
   // if validations fail 'valid' is set to false
   $('[data-validate]:input:visible').each(function() {
     var settings = window[this.form.id];
