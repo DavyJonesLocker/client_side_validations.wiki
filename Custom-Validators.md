@@ -101,7 +101,7 @@ And let's add the Javascript validator. Because this will be remote validator we
 ```javascript
 ClientSideValidations.validators.remote['zipcode'] = function(element, options) {
   if ($.ajax({
-    url: '/validators/zipcode.json',
+    url: '/validators/zipcode',
     data: { id: element.val() },
     // async *must* be false
     async: false
