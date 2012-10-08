@@ -7,7 +7,7 @@ Please feel free to add any of your own
 
 ## FormBuilders ##
 * [Formtastic](https://github.com/dockyard/client_side_validations-formtastic)
-* [simple_form](https://github.com/dockyard/client_side_validations-simple_form)
+* [SimpleForm](https://github.com/dockyard/client_side_validations-simple_form)
 
 ## ClientSide MVCs ##
 * [Backbone](https://github.com/dockyard/client_side_validations-backbone)
