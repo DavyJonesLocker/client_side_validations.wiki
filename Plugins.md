@@ -1,4 +1,5 @@
 # Plugins #
+Please feel free to add any of your own
 
 ## ORMs ##
 * [Mongoid](https://github.com/dockyard/client_side_validations-mongoid)
@@ -10,3 +11,6 @@
 
 ## ClientSide MVCs ##
 * [Backbone](https://github.com/dockyard/client_side_validations-backbone)
+
+## Other ##
+* [Turbolinks](https://github.com/dockyard/client_side_validations-turbolinks)
