@@ -27,8 +27,8 @@ Then, when new form elements are visible, you need to enable the validators agai
 $(form_id).enableClientSideValidations();
 ```
 
-Old versions
-------------
+Old versions (< 3.2)
+--------------------
 If you have an older version of client side validation, replace
 ```js
     var settings = window.ClientSideValidations.forms[this.form.id]
