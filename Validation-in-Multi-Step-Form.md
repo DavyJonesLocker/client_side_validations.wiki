@@ -29,7 +29,7 @@ $(form_id).enableClientSideValidations();
 
 Old versions (< 3.2)
 --------------------
-If you have an older version of client side validation, replace
+If you have an older version of Client Side Validations, replace
 ```js
     var settings = window.ClientSideValidations.forms[this.form.id]
 ```
