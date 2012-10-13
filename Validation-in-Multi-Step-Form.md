@@ -8,7 +8,7 @@ $("#NextButton").bind("click", function(e) {
   // this will cycle through all visible inputs and attempt to validate all of them.
   // if validations fail 'valid' is set to false
   $('[data-validate]:input:visible').each(function() {
-    var settings = window[this.form.id];
+    var settings = window.ClientSideValidations.forms[this.form.id]
     if (!$(this).isValid(settings.validators)) {
       valid = false
     }
@@ -20,3 +20,24 @@ $("#NextButton").bind("click", function(e) {
   return valid;
 });
 ```
+
+Then, when new form elements are visible, you need to enable the validators again (by default, Client Side Validations only validates visible fields):
+
+```js
+$(form_id).enableClientSideValidations();
+```
+
+Old versions
+------------
+If you have an older version of client side validation, replace
+```js
+    var settings = window.ClientSideValidations.forms[this.form.id]
+```
+
+with
+
+```js
+    var settings = window[this.form.id];
+```
+
+and ignore the code to add validators to previously hidden fields because it is not needed.
