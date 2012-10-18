@@ -16,3 +16,12 @@ $(".date_fields").datePicker({
   changeYear: true
 })
 ```
+
+## [jQuery maskedinput](https://github.com/digitalBush/jquery.maskedinput)
+If you are using jQuery maskedinput in a field and trying to validate it with Client Side Validations it wont work, because it doesn't trigger the "change" or "focusout" events from the field. To fix it you'll need to attach a `blur.mask` event handler:
+
+```javascript
+$('.masked_field').mask('99/99/9999').bind('blur.mask', function() {
+  $(this).data('changed', true).focusout();
+});
+```
