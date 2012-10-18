@@ -22,6 +22,6 @@ If you are using jQuery maskedinput in a field and trying to validate it with Cl
 
 ```javascript
 $('.masked_field').mask('99/99/9999').bind('blur.mask', function() {
-  $(this).data('changed', true).focusout();
+  $(this).change().focusout();
 });
 ```
