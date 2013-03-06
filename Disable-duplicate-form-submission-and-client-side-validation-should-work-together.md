@@ -1,0 +1,1 @@
+Currently disable duplicate form submission only applied to Report form, we should put this to everywhere, including forms using client side validatin
