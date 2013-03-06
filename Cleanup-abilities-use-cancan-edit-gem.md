@@ -1,0 +1,1 @@
+[http://rubygems.org/gems/cancan_edit](http://rubygems.org/gems/cancan_edit)
