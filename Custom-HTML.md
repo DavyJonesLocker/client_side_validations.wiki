@@ -1,6 +1,6 @@
 You can custom the html output this way on client_side_validations 3.1.0 :
 
-in config/initializes/client_side_validations.rb
+in config/initializers/client_side_validations.rb
 ```ruby
   require 'client_side_validations/simple_form' if defined?(::SimpleForm)
   require 'client_side_validations/formtastic'  if defined?(::Formtastic)
