@@ -13,7 +13,7 @@ in config/initializers/client_side_validations.rb
      end
    end
 ```
-You have to keep <div class="toto"></div> and you must keep the same class for the label and the non-label output. You can change the name of this css class, but both should match as shown here.
+You have to keep `<div class="toto"></div>` and you must keep the same class for the label and the non-label output. You can change the name of this css class, but both should match as shown here.
 
 example : this works :
 ```ruby
