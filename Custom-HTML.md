@@ -1,4 +1,4 @@
-You can custom the html output this way on client_side_validations 3.1.0 :
+You may customize the html output this way on client_side_validations 3.1.0 :
 
 in config/initializers/client_side_validations.rb
 ```ruby
