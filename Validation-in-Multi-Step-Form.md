@@ -7,7 +7,7 @@ $("#NextButton").bind("click", function(e) {
   var valid = true;
   // this will cycle through all visible inputs and attempt to validate all of them.
   // if validations fail 'valid' is set to false
-  $('[data-validate]:input:visible').each(function() {
+  $('[data-validate] input:visible').each(function() {
     var settings = window.ClientSideValidations.forms[this.form.id]
     if (!$(this).isValid(settings.validators)) {
       valid = false
