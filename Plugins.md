@@ -9,8 +9,9 @@ Please feel free to add any of your own
 * [Formtastic](https://github.com/dockyard/client_side_validations-formtastic)
 * [SimpleForm](https://github.com/dockyard/client_side_validations-simple_form)
 
-## ClientSide MVCs ##
+## Client side MVC frameworks ##
 * [Backbone](https://github.com/dockyard/client_side_validations-backbone)
+* [Ember](https://github.com/dockyard/client_side_validations-ember)
 
 ## Other ##
 * [Turbolinks](https://github.com/dockyard/client_side_validations-turbolinks)
