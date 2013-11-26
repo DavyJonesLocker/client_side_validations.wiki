@@ -16,7 +16,7 @@ If the formatted_form gem is anywhere in your Gemfile.lock, your validations wil
 
 which gets loaded *after* your config/initializers/client_side_validations.rb which also defines ActionView::Base.field_error_proc.
 
-An (ugly) workaround is to require config/initializers/client_side_validations.rb the first time your controller is fired.
+An (ugly) workaround is to require config/initializers/client_side_validations.rb the first time your controller is fired so that it gets last write.
 
 (Note that formatted_form is a dependency of comfortable_mexican_sofa)
  
