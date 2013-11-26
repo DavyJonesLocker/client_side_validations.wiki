@@ -8,7 +8,7 @@ If you accidentally use :true instead of true your client side validations will 
 
 "settings is undefined"
 
-### Conflicts With formatted_form
+### Conflicts with formatted_form
 
 If the formatted_form gem is anywhere in your Gemfile.lock, your validations will not fire. This is because path_to_formatted_form_gem/lib/formatted_form/engine.rb has this line:
 
