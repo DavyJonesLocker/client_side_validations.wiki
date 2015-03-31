@@ -88,11 +88,14 @@ I suppose that support for select2 without validation might be an issue with the
 
 It could cause issues when used with Turbolinks.
 
-### AJAX support
+### Ajax support
 
-For AJAX support (including turbolinks) you should execute:
+For AJAX support (including turbolinks) you should execute following code to reinitialize validations.
 ````coffee
-ClientSideValidations.disableValidators()
-$(ClientSideValidations.selectors.forms).validate()
+# initialize select2
+$select2 = $wrapper.find('[data-select2-select]').select2()
+# initialize client_side_validations
+$select2.parent().find('.select2-container').enableClientSideValidations()
+
 ````
-To reinitialize validations, there might/should be better way to do this.
+Of course this should be executed on Ajax success response, only for new elements.
