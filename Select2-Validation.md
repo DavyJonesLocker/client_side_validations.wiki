@@ -16,7 +16,7 @@ Create separate .coffee file e.g. `client_side_select2.js.coffee` with following
 
 ````coffee
     # Add select2 support
-    ClientSideValidations.selectors.validate_inputs += ', select[data-select2-select]'
+    ClientSideValidations.selectors.validate_inputs += ', select[data-validate]'
     ClientSideValidations.selectors.inputs += ', .select2-container'
 
     getSelect2 = (element) ->
@@ -83,3 +83,5 @@ Now add `data-validate="true"` attribute to your select2 select element to get t
 Now everything *should* work.
 
 Good luck.
+
+I suppose that support for select2 without validation might be an issue with the code above, but I'm not sure.
