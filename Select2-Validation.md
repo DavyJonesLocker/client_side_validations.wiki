@@ -8,7 +8,7 @@ ClientSideValidations.selectors.inputs += ', .select2-container:visible + :enabl
 
 It is just validation after form submission. Simple but not "live".
 
-## Possible implementation complete Select2 integration
+## Possible complete Select2 integration
 
 Full live (client side) validation, "developed" to use with `simple_form` and foundation markup (should work in other cases too).
 
