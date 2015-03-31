@@ -16,7 +16,7 @@ Create separate .coffee file e.g. `client_side_select2.js.coffee` with following
 
 ````coffee
 # Add select2 support
-ClientSideValidations.selectors.validate_inputs += ', select[data-validate]'
+ClientSideValidations.selectors.validate_inputs += ', select[data-select2-validate]'
 ClientSideValidations.selectors.inputs += ', .select2-container'
 
 getSelect2 = (element) ->
@@ -34,7 +34,7 @@ window.ClientSideValidations.enablers.input = (element) ->
       form   = $select[0].form
       $form  = $(form)
 
-      if $select.attr('data-validate')
+      if $select.attr('data-select2-validate')
         # only focus event should be handled by placeholder
         $placeholder.on(event, binding) for event, binding of {
           'focusout.ClientSideValidations': ->
@@ -66,10 +66,10 @@ Require this file **after** `rails.validations` in your `appplication.js.coffee`
 #= require client_side_select2
 ````
 
-Now add `data-validate="true"` attribute to your select2 select element to get the following markup:
+Now add `data-select2-validate="true"` attribute to your select2 select element to get the following markup:
 
 ````html
-<select data-select2-select="true" data-validate="true" style="display: none;">
+<select data-select2-select="true" data-select2-validate="true" style="display: none;">
   <option value="">Default option</option>
   <option value="1">Option 1</option>
   ... other options ...
@@ -85,3 +85,5 @@ Now everything *should* work.
 Good luck.
 
 I suppose that support for select2 without validation might be an issue with the code above, but I'm not sure.
+
+It could cause issues when used with Turbolinks.
