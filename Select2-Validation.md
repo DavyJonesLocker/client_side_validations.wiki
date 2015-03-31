@@ -87,3 +87,12 @@ Good luck.
 I suppose that support for select2 without validation might be an issue with the code above, but I'm not sure.
 
 It could cause issues when used with Turbolinks.
+
+### AJAX support
+
+For AJAX support (including turbolinks) you should execute:
+````coffee
+ClientSideValidations.disableValidators()
+$(ClientSideValidations.selectors.forms).validate()
+````
+To reinitialize validations, there might/should be better way to do this.
