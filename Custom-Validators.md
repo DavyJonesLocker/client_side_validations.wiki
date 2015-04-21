@@ -71,6 +71,8 @@ Client Side Validations will apply the new validator and validate your forms as 
 A good example of a remote validator would be for Zipcodes. It wouldn't be reasonable to embed every single zipcode inline, so we'll need to check for its existence with remote javascript call back to our app. Assume we have a zipcode database mapped to the model Zipcode. The primary key is the unique zipcode. Our Rails validator would probably look something like this:
 
 ```ruby
+# config/initializers/validators/zipcode_validator.rb
+
 class ZipcodeValidator < ActiveModel::EachValidator
   def validate_each(record, attr_name, value)
     unless ::Zipcode.where(:id => value).exists?
@@ -116,6 +118,11 @@ Notice that the remote call is forced to *async: false*. This is necessary and t
 Now the extra step for adding a remote validator is to add to the middleware. All ClientSideValidations middleware should inherit from `ClientSideValidations::Middleware::Base`:
 
 ```ruby
+# config/initializers/validators/zipcode_validator.rb
+#
+# ... here is previously defined content
+#
+
 module ClientSideValidations::Middleware
   class ZipCode < Base
     def response
