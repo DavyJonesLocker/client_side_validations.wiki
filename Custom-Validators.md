@@ -72,7 +72,6 @@ A good example of a remote validator would be for Zipcodes. It wouldn't be reaso
 
 ```ruby
 # config/initializers/validators/zipcode_validator.rb
-
 class ZipcodeValidator < ActiveModel::EachValidator
   def validate_each(record, attr_name, value)
     unless ::Zipcode.where(:id => value).exists?
@@ -122,7 +121,6 @@ Now the extra step for adding a remote validator is to add to the middleware. Al
 #
 # ... here is previously defined content
 #
-
 module ClientSideValidations::Middleware
   class ZipCode < Base
     def response
