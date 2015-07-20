@@ -7,4 +7,4 @@ Use the following "script":
 It might not work for multiple inputs selected at once by `$input`.
 
 
-_Gem version `4.2.0 (5c1c63e)` (11 Apr 2015)_
+_Gem version 3.2.7_
