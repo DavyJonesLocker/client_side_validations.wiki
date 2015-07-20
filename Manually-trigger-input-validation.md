@@ -1,4 +1,4 @@
-Use following "script":
+Use the following "script":
 
     $input = $('#validated_input')
     $form = $input.closest('form')
