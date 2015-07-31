@@ -12,6 +12,3 @@ Please feel free to add any of your own
 ## Client side MVC frameworks ##
 * [Backbone](https://github.com/dockyard/client_side_validations-backbone)
 * [Ember](https://github.com/dockyard/client_side_validations-ember)
-
-## Other ##
-* [Turbolinks](https://github.com/dockyard/client_side_validations-turbolinks)
