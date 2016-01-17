@@ -2,13 +2,13 @@
 Please feel free to add any of your own
 
 ## ORMs ##
-* [Mongoid](https://github.com/dockyard/client_side_validations-mongoid)
-* [MongoMapper](https://github.com/dockyard/client_side_validations-mongo_mapper)
+* [Mongoid](https://github.com/DavyJonesLocker/client_side_validations-mongoid)
+* <strike>[MongoMapper](https://github.com/DavyJonesLocker/client_side_validations-mongo_mapper)</strike> not actively supported
 
 ## FormBuilders ##
-* [Formtastic](https://github.com/dockyard/client_side_validations-formtastic)
-* [SimpleForm](https://github.com/dockyard/client_side_validations-simple_form)
+* <strike>[Formtastic](https://github.com/DavyJonesLocker/client_side_validations-formtastic)</strike> not actively supported
+* [SimpleForm](https://github.com/DavyJonesLocker/client_side_validations-simple_form)
 
 ## Client side MVC frameworks ##
-* [Backbone](https://github.com/dockyard/client_side_validations-backbone)
-* [Ember](https://github.com/dockyard/client_side_validations-ember)
+* <strike>[Backbone](https://github.com/DavyJonesLocker/client_side_validations-backbone)</strike> not actively supported
+* <strike>[Ember](https://github.com/DavyJonesLocker/client_side_validations-ember)</strike> not actively supported
