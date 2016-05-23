@@ -1,3 +1,4 @@
+```haml
 = form_for [:admin,@dealer_details, @user], :html => { :class => "validations" }  do |f|
   %div
     %label{:class => "labelclass"}
@@ -19,4 +20,4 @@
   = hidden_field_tag  'dealer_detail_id', @dealer_detail_id 
    
   = f.submit "Save"
-
+```
