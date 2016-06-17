@@ -10,7 +10,7 @@ $input.isValid($form[0].ClientSideValidations.settings.validators)
 
 It might not work for multiple inputs selected at once by `$input`.
 
-It works with the whole form too by calling `$form.isValid(...)` instead.
+It also works with the whole form by calling `$form.isValid(...)` instead.
 
 
-_Gem version 3.2.7_
+_Gem version 3.2.7, 4.2.4_
