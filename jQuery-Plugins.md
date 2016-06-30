@@ -22,7 +22,7 @@ $(".date_fields").datePicker({
 If you are using Bootstrap Datepicker Rails in a field and trying to validate it with Client Side Validations it won't work because it doesn't trigger the "change" or "focusout" events from the field. To fix it just add this event to the datepicker:
 
 ```javascript
-.on('dp.change', function(ev){$(ev.target).find('input').change().focusout();});
+.on('changeDate', function(ev){$(ev.target).find('input').change().focusout();});
 ```
 
 Example:
