@@ -42,3 +42,9 @@ $('.masked_field').mask('99/99/9999').bind('blur.mask', function() {
   $(this).change().focusout();
 });
 ```
+
+## [Bootstrap Datetimepicker 3](https://github.com/Nerian/bootstrap-datepicker-rails)
+It seems that bootstrap datetimepicker 3 eats change events, so to configure it is slightly different:
+```javascript
+.on('dp.change', function(ev){$(ev.target).find('input').trigger("change.ClientSideValidations").trigger("focusout.ClientSideValidations");;});
+```
