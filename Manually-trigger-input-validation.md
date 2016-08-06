@@ -1,11 +1,17 @@
-Use the following "script":
+# Option 1
 
 ```js
-$input = $('#validated_input')
-$form = $input.closest('form')
+$('#validated_input').change().focusout();
+```
 
-$input.data('changed', true)
-$input.isValid($form[0].ClientSideValidations.settings.validators)
+# Option 2
+
+```js
+$input = $('#validated_input');
+$form = $input.closest('form');
+
+$input.data('changed', true);
+$input.isValid($form[0].ClientSideValidations.settings.validators);
 ```
 
 It might not work for multiple inputs selected at once by `$input`.
