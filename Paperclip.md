@@ -31,7 +31,7 @@ Than you'll have validators with names attachment_size and attachment_content_ty
       for (var i in options.content_type) {
           var rule = options.content_type[i]
           var re = new RegExp(rule.source || rule, rule.options);
-          if (element[0].files && element[0].files[0] && re.test(element[0].files[0].type)) {
+          if( re.test(element[0].files[0].type) ) {
               return false;
           }
       }
