@@ -17,7 +17,7 @@ validates_attachment :photo,
                      size: { in: 0..10.megabytes }
 ```
 
-Than you'll have validators with names attachment_size and attachment_content_type, they have very simple structure with you can observe in browser debugger. Since you know the structure than you can implement validation like this:
+Than you'll have validators with names attachment_size and attachment_content_type, they have very simple structure which you can observe in browser debugger. Since you know the structure than you can implement validation like this:
 
 ```javascript
 
