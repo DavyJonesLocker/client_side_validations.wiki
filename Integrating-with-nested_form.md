@@ -1,1 +1,0 @@
-See: https://github.com/ryanb/nested_form/wiki/Integrating-with-client_side_validations
