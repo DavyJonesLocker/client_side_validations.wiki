@@ -57,7 +57,7 @@ Make sure to put the line at the end in order for it not to be overridden by any
 
 Note: Now your user confirmation will be checked every time you set `User.password_confirmation`.
 
-## Email confirmation
+## Email validation
 
 For the default Rails form helpers:
 
