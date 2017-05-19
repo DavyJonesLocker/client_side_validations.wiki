@@ -14,4 +14,4 @@ $form.isValid(validators);
 
 It might not work for multiple inputs selected at once by `$input`.
 
-You may also trigger a `focusout` event: `$('#validated_input').trigger('focusout');`
+To manually validate a single field, you may also trigger a `focusout` event: `$('#validated_input').trigger('focusout');`
