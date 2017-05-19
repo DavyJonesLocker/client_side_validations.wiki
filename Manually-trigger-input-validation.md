@@ -1,22 +1,17 @@
-# Option 1
+You can manually trigger validations in this way:
 
 ```js
-$('#validated_input').change().focusout();
-```
+$input     = $('#validated_input');
+$form      = $input.closest('form');
+validators = $form[0].ClientSideValidations.settings.validators;
 
-# Option 2
+// Validate a single field
+$input.isValid(validators);
 
-```js
-$input = $('#validated_input');
-$form = $input.closest('form');
-
-$input.data('changed', true);
-$input.isValid($form[0].ClientSideValidations.settings.validators);
+// Validate the whole form
+$form.isValid(validators);
 ```
 
 It might not work for multiple inputs selected at once by `$input`.
 
-It also works with the whole form by calling `$form.isValid($form[0].ClientSideValidations.settings.validators);` instead.
-
-
-_Gem version 9.3.1_
+You may also trigger a `focusout` event: `$('#validated_input').trigger('focusout');`
