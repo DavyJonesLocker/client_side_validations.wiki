@@ -1,6 +1,6 @@
 # jQuery Plugins
 
-## jQueryUI DatePicker
+## [jQueryUI DatePicker](https://jqueryui.com/datepicker/)
 If you are using jQuery DatePicker in a field and trying to validate it with Client Side Validations it won't work, because it doesn't trigger the "change" or "focusout" events from the field. To fix it just add this option on the DatePicker:
 
 ```javascript
@@ -15,6 +15,20 @@ $(".date_fields").datePicker({
   changeMonth: true,
   changeYear: true
 })
+```
+
+## [jQueryUI Autocomplete](https://jqueryui.com/autocomplete/)
+
+The "change" & "focusout" events are not fired upon selection. Modify the [select](http://api.jqueryui.com/autocomplete/#event-select) event to write the value to the input (over-ridding the event cancels this default behavior) and trigger these events.
+
+```javascript
+input_el.autocomplete({
+        source: input_el.data('autocomplete-source'),
+        select: function (evt, ui) {
+            $(this).val(ui.item.value);
+            $(this).change().focusout();
+        }
+    });
 ```
 
 ## [Bootstrap Datepicker Rails](https://github.com/Nerian/bootstrap-datepicker-rails)
