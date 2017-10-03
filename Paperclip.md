@@ -20,30 +20,32 @@ validates_attachment :photo,
 Than you'll have validators with names `attachment_size` and `attachment_content_type`, they have very simple structure which you can observe in browser debugger. Since you know the structure than you can implement validation like this:
 
 ```javascript
-window.ClientSideValidations.validators.local['attachment_size'] = function(element, options) {
-    // For supported browsers see http://caniuse.com/#search=file%20api
-    var browserSupportsFileApi = !!(window.File && window.FileList && window.FileReader);
+// For supported browsers see http://caniuse.com/#search=file%20api
+var browserSupportsFileApi = !!(window.File && window.FileList && window.FileReader);
 
-    if(browserSupportsFileApi && element[0].files &&
-        element[0].files[0] &&
-        element[0].files[0].size >= options.less_than_or_equal_to) {
+if (browserSupportsFileApi) {
+    window.ClientSideValidations.validators.local['attachment_size'] = function(element, options) {
+        if(browserSupportsFileApi && element[0].files &&
+            element[0].files[0] &&
+            element[0].files[0].size >= options.less_than_or_equal_to) {
 
-        // If you defined a custom message you may need to
-        // return `options.messages.numericality` instead
-        return options.messages.less_than_or_equal_to
-    }
-}
-
-window.ClientSideValidations.validators.local['attachment_content_type'] = function(element, options) {
-    if(element[0].files && element[0].files[0]) {
-        for (var i in options.content_type) {
-            var rule = options.content_type[i]
-            var re = new RegExp(rule.source || rule, rule.options);
-            if( re.test(element[0].files[0].type) ) {
-                return false;
-            }
+            // If you defined a custom message you may need to
+            // return `options.messages.numericality` instead
+            return options.messages.less_than_or_equal_to
         }
-        return options.message;
+    }
+
+    window.ClientSideValidations.validators.local['attachment_content_type'] = function(element, options) {
+        if(element[0].files && element[0].files[0]) {
+            for (var i in options.content_type) {
+                var rule = options.content_type[i]
+                var re = new RegExp(rule.source || rule, rule.options);
+                if( re.test(element[0].files[0].type) ) {
+                    return false;
+                }
+            }
+            return options.message;
+        }
     }
 }
 ```
