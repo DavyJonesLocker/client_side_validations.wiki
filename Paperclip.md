@@ -28,6 +28,8 @@ Than you'll have validators with names attachment_size and attachment_content_ty
           element[0].files[0] &&
           element[0].files[0].size >= options.less_than_or_equal_to) {
 
+          // If you defined a custom message you may need to
+          // return `options.messages.numericality` instead
           return options.messages.less_than_or_equal_to
       }
   }
