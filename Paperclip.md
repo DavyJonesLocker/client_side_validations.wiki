@@ -14,7 +14,7 @@ Lets assume you have:
 ```ruby
 validates_attachment :photo,
                      content_type: {content_type: [/\Aimage\/.*\z/, 'application/pdf' ] }, # "image/jpeg", "image/gif" e.t.c.
-                     size: { in: 0..10.megabytes }
+                     size: { less_than: 2.megabytes }
 ```
 
 Than you'll have validators with names `attachment_size` and `attachment_content_type`, they have very simple structure which you can observe in browser debugger. Since you know the structure than you can implement validation like this:
@@ -27,11 +27,11 @@ if (browserSupportsFileApi) {
     window.ClientSideValidations.validators.local['attachment_size'] = function(element, options) {
         if(browserSupportsFileApi && element[0].files &&
             element[0].files[0] &&
-            element[0].files[0].size >= options.less_than_or_equal_to) {
+            element[0].files[0].size >= options.less_than) {
 
             // If you defined a custom message you may need to
             // return `options.messages.numericality` instead
-            return options.messages.less_than_or_equal_to
+            return options.messages.less_than
         }
     }
 
