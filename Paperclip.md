@@ -22,8 +22,13 @@ Than you'll have validators with names attachment_size and attachment_content_ty
 ```javascript
 
   function attachment_size_validation(element, options) {
-      if(element[0].files && element[0].files[0] && element[0].files[0].size >= options.less_than_or_equal_to) {
-        return options.messages.less_than_or_equal_to
+      var browserSupportsFileApi = !!(window.File && window.FileList && window.FileReader);
+      
+      if(browserSupportsFileApi && element[0].files &&
+          element[0].files[0] &&
+          element[0].files[0].size >= options.less_than_or_equal_to) {
+
+          return options.messages.less_than_or_equal_to
       }
   }
   function attachment_content_type_validation(element, options) {
