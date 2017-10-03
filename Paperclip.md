@@ -40,5 +40,6 @@ Than you'll have validators with names attachment_size and attachment_content_ty
   }
   document.addEventListener("turbolinks:load", function () {
       window.ClientSideValidations.validators.local.attachment_size = attachment_size_validation;
-      window.ClientSideValidations.validators.local.attachment_content_type = attachment_content_type_validation; } )
+      window.ClientSideValidations.validators.local.attachment_content_type = attachment_content_type_validation; 
+  });
 ```
