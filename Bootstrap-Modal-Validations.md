@@ -11,6 +11,14 @@ The problem with client side validations when using a bootstrap modal is that th
 We can create a universal enabler for our modals. We will check the class `modal` for whenever `shown.bs.modal` is triggered and call `enableClientSideValidations()` on `form[data-validate]`.
 
 ```coffee
+# CoffeeScript
 $(document).on 'shown.bs.modal', '.modal', ->
   $('form[data-client-side-validations]').enableClientSideValidations()
+```
+
+```js
+// JavaScript
+$(document).on('shown.bs.modal', '.modal', function() {
+  $('form[data-client-side-validations]').enableClientSideValidations();
+});
 ```
