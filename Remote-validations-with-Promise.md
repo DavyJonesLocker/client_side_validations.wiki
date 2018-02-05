@@ -1,6 +1,7 @@
 Maybe is not the best way, but I try help someone
 this method I change :
-``` javascript
+
+```javascript
 validateElement = function(element, validators) {
   var afterValidate, destroyInputName, executeValidators, executeRemoteValidators, failElement, local, passElement, remote;
   element.trigger('element:validate:before.ClientSideValidations');
@@ -75,8 +76,7 @@ validateElement = function(element, validators) {
   }
   return afterValidate();
 };
-``
-`
+```
 
 And for call It 
 
