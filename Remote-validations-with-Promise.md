@@ -114,42 +114,6 @@ ClientSideValidations.validators.remote['uniqueness'] = function(element, option
 };
 ```
 
-And for call It 
-
-```javascript
-// This is my own method than call to ajax for validation remote
-function checkValidatorEmailUnique(params) {
-  var aDeferred = jQuery.Deferred();
-  if (typeof params == 'undefined') {
-    params = {};
-  }
-  params.success = function(data, status, jqXHR) {
-    aDeferred.resolve(data);
-  };
-  params.error = function(jqXHR, textStatus, errorThrown) {
-    aDeferred.reject(textStatus, errorThrown);
-  };
-  jQuery.ajax(params);
-  return aDeferred.promise();
-}
-
-ClientSideValidations.validators.remote['uniqueness'] = function(element, options) {
-  var promise_response = $.Deferred();
-  var params = {
-    url: '/validator/check_email',
-    data: {
-      id: element.val()
-    },
-  };
-  checkValidatorEmailUnique(params).done(
-    function(response) {
-      promise_response.resolve(options.message);
-    }
-  );
-  return promise_response
-};
-```
-
 **I hope It helps you!!**
 
 Ref: [#728](https://github.com/DavyJonesLocker/client_side_validations/issues/728)
