@@ -68,22 +68,26 @@ end
 Client Side Validations will apply the new validator and validate your forms as needed.
 
 ## Remote Validators
-A good example of a remote validator would be for Zipcodes. It wouldn't be reasonable to embed every single zipcode inline, so we'll need to check for its existence with remote javascript call back to our app. Assume we have a zipcode database mapped to the model Zipcode. The primary key is the unique zipcode. Our Rails validator would probably look something like this:
+A good example of a remote validator would be for Zipcodes. It wouldn't be reasonable to embed every single zipcode inline, so we'll need to check for its existence with remote javascript call back to our app. Assume we have a zipcode database mapped to the model Zipcode. The primary key is the unique zipcode.
+
+At first we add our back-end validator code:
 
 ```ruby
-# config/initializers/validators/zipcode_validator.rb
-class ZipcodeValidator < ActiveModel::EachValidator
-  def validate_each(record, attr_name, value)
-    unless ::Zipcode.where(:id => value).exists?
-      record.errors.add(attr_name, :zipcode, options.merge(:value => value))
-    end
-  end
+# app/models/user.rb
+class User
+  # ...
+
+  validates :zipcode, zipcode: true
+
+  #...
 end
 
-# This allows us to assign the validator in the model
-module ActiveModel::Validations::HelperMethods
-  def validates_zipcode(*attr_names)
-    validates_with ZipcodeValidator, _merge_attributes(attr_names)
+# app/validators/zipcode_validator.rb
+class ZipcodeValidator < ActiveModel::EachValidator
+  def validate_each(record, attr_name, value)
+    return if Zipcode.where(id: value).exists?
+
+    record.errors.add attr_name, options.merge(value: value)
   end
 end
 ```
@@ -94,19 +98,21 @@ Of course we still need to add the i18n message:
 en:
   errors:
     messages:
-      zipcode: "Not a valid US zip code"
+      zipcode: "Not a valid zip code"
 ```
 
 And let's add the Javascript validator. Because this will be remote validator we need to add it to `ClientSideValidations.validators.remote`:
 
 ```javascript
-ClientSideValidations.validators.remote['zipcode'] = function(element, options) {
+// application.js
+
+window.ClientSideValidations.validators.remote['zipcode'] = function(element, options) {
   if ($.ajax({
     url: '/validators/zipcode',
     data: { id: element.val() },
     // async *must* be false
     async: false
-  }).status == 404) { return options.message; }
+  }).status != 200) { return options.message; }
 }
 ```
 
@@ -114,25 +120,38 @@ All we're doing here is checking to see if the resource exists (in this case the
 
 Notice that the remote call is forced to *async: false*. This is necessary and the validator may not work properly if this is left out.
 
-Now the extra step for adding a remote validator is to add to the middleware. All ClientSideValidations middleware should inherit from `ClientSideValidations::Middleware::Base`:
+Now the extra step for adding a remote validator is to add an endpoint in our application.
 
 ```ruby
-# config/initializers/validators/zipcode_validator.rb
-#
-# ... here is previously defined content
-#
-module ClientSideValidations::Middleware
-  class ZipCode < Base
-    def response
-      if ::Zipcode.where(:id => request.params[:id]).exists?
-        self.status = 200
+# app/controllers/validators/validators_controller.rb
+module Validators
+  class ValidatorsController < ApplicationController
+    # Please note that you may need to expose this endpoint to the public
+    # and protect it against brute force or DOS attacks.
+    def zipcode
+      if Zipcode.where(id: params[:id])
+        head :ok
       else
-        self.status = 404
+        head :no_content
       end
-      super
     end
   end
 end
+
+# config/routes.rb
+Rails.application.routes.draw do
+  # ...
+
+  namespace :validators do
+    get :zipcode, to: 'validators#zipcode'
+  end
+
+  # ...
+end
 ```
 
-The `#response` method is always called and it should set the status accessor. Then a call to `super` is required. In the javascript we set the 'id' in the params to the value of the zipcode input, in the middleware we check to see if this zipcode exists in our zipcode database. If it does, we return 200, if it doesn't we return 404.
+In the JavaScript we set the 'id' in the params to the value of the zipcode input, in the endpoint we check to see if this zipcode exists in our zipcode database. If it does, we return 200, if it doesn't we return 204.
+
+Please note that the endpoint may need to be protected by [rack-attack](https://github.com/kickstarter/rack-attack), works differently if the resources to check have been persisted and could allow information disclosure.
+
+This solution is not recommended for a uniqueness validator.
