@@ -5,6 +5,8 @@ Client Side Validations supports the use of custom validators in Rails 3. The fo
 
 Let's say you have several models that all have email fields and you are validating the format of that email address on each one. This is a common validation and could probably benefit from a custom validator. We're going to put the validator into `config/initializers/email_validator.rb`
 
+**Heads-up!:** Put custom initializers in `config/initializers`, otherwise named validator helpers will not be available and migrations will not work (ref: [#755](https://github.com/DavyJonesLocker/client_side_validations/issues/755))
+
 ```ruby
 # config/initializers/email_validator.rb
 class EmailValidator < ActiveModel::EachValidator
