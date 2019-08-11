@@ -18,7 +18,8 @@ class EmailValidator < ActiveModel::EachValidator
   end
 end
 
-# This allows to assign the validator in the model
+# This is optional and allows to use `validates_email`
+# helper in the model
 module ActiveModel::Validations::HelperMethods
   def validates_email(*attr_names)
     validates_with EmailValidator, _merge_attributes(attr_names)
@@ -37,7 +38,7 @@ en:
       email: "Not an email address"
 ```
 
-Finally we need to add a client side validator. This can be done by hooking into the `ClientSideValidations.validator` object.
+Finally we need to add a client side validator. This can be done by hooking into the `ClientSideValidations.validators` object.
 
 Create a new file `app/assets/javascripts/rails.validations.custom.js`
 
@@ -75,22 +76,12 @@ end
 Client Side Validations will apply the new validator and validate your forms as needed.
 
 ## Remote Validators
-A good example of a remote validator would be for Zipcodes. It wouldn't be reasonable to embed every single zipcode inline, so we'll need to check for its existence with remote javascript call back to our app. Assume we have a zipcode database mapped to the model Zipcode. The primary key is the unique zipcode.
+A good example of a remote validator would be for zipcodes. It wouldn't be reasonable to embed every single zipcode inline, so we'll need to check for its existence with remote JavaScript call back to our app. Assume we have a zipcode database mapped to the model Zipcode. The primary key is the unique zipcode.
 
 At first we add our back-end validator code:
 
 ```ruby
-# app/models/user.rb
-
-class User < ApplicationRecord
-  # ...
-
-  validates :zipcode, zipcode: true
-
-  #...
-end
-
-# app/validators/zipcode_validator.rb
+# config/initializers/zipcode_validator.rb
 
 class ZipcodeValidator < ActiveModel::EachValidator
   def validate_each(record, attribute, value)
@@ -99,9 +90,15 @@ class ZipcodeValidator < ActiveModel::EachValidator
     record.errors[attribute] << options[:message]
   end
 end
-```
 
-Of course we still need to add the i18n message:
+# This is optional and allows to use `validates_zipcode`
+# helper in the model
+module ActiveModel::Validations::HelperMethods
+  def validates_zipcode(*attr_names)
+    validates_with ZipcodeValidator, _merge_attributes(attr_names)
+  end
+end
+```
 
 ```yaml
 # config/locales/en.yml
@@ -112,7 +109,19 @@ en:
       zipcode: "Not a valid zip code"
 ```
 
-And let's add the Javascript validator. Because this will be remote validator we need to add it to `ClientSideValidations.validators.remote`:
+```ruby
+# app/models/user.rb
+
+class Person < ApplicationRecord
+  # ...
+
+  validates :zipcode, zipcode: true
+
+  #...
+end
+```
+
+And let's add the JavaScript validator. Because this will be remote validator we need to add it to `ClientSideValidations.validators.remote`:
 
 ```javascript
 // application.js
@@ -149,7 +158,9 @@ module Validators
     end
   end
 end
+```
 
+```ruby
 # config/routes.rb
 Rails.application.routes.draw do
   # ...
