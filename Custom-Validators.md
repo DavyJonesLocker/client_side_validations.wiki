@@ -9,15 +9,16 @@ Let's say you have several models that all have email fields and you are validat
 
 ```ruby
 # config/initializers/email_validator.rb
+
 class EmailValidator < ActiveModel::EachValidator
-  def validate_each(record, attr_name, value)
-    unless value =~ /^([^@\s]+)@((?:[-a-z0-9]+\.)+[a-z]{2,})$/i
-      record.errors.add(attr_name, :email, options.merge(:value => value))
+  def validate_each(record, attribute, value)
+    unless value =~ /\A[^@\s]+@[^@\s]+\z/i
+      record.errors[attribute] << options[:message]
     end
   end
 end
 
-# This allows us to assign the validator in the model
+# This allows to assign the validator in the model
 module ActiveModel::Validations::HelperMethods
   def validates_email(*attr_names)
     validates_with EmailValidator, _merge_attributes(attr_names)
@@ -29,41 +30,45 @@ Next we need to add the error message to the Rails i18n file `config/locales/en.
 
 ```yaml
 # config/locales/en.yml
+
 en:
   errors:
     messages:
       email: "Not an email address"
 ```
 
-Finally we need to add a client side validator. This can be done by hooking into the `ClientSideValidations.validator` object. Create a new file `public/javascripts/rails.validations.custom.js`
+Finally we need to add a client side validator. This can be done by hooking into the `ClientSideValidations.validator` object.
+
+Create a new file `app/assets/javascripts/rails.validations.custom.js`
 
 ```javascript
-// public/javascripts/rails.validations.custom.js
+// app/assets/javascripts/rails.validations.custom.js
 
-// The validator variable is a JSON Object
-// The selector variable is a jQuery Object
+// The element variable is a jQuery Object
+// The options variable is a JSON Object
 window.ClientSideValidations.validators.local['email'] = function(element, options) {
   // Your validator code goes in here
-  if (!/^([^@\s]+)@((?:[-a-z0-9]+\.)+[a-z]{2,})$/i.test(element.val())) {
-    // When the value fails to pass validation you need to return the error message.
-    // It can be derived from validator.message
+  // Basically, you need to rewrite the Ruby server side validator in JavaScript
+  if (!/^[^@\\s]+@[^@\\s]+$/i.test(element.val())) {
+    // When the value fails to pass validation, you need to return the error message.
     return options.message;
   }
 }
 ```
 
-Don't forget to include your new javscript file
-
-```erb
-<%= javascript_include_tag 'jquery', 'rails.validations', 'rails.validations.custom' -%>
-```
+Require `rails.validations.custom.js` from your `application.js` **after** `//= require rails.validations`
 
 That's it! Now you can use the custom validator as you would any other validator in your model
 
 ```ruby
 # app/models/person.rb
-class Person < ActiveRecord::Base
-  validates_email :email
+
+class Person < ApplicationRecord
+  # ...
+
+  validates :email, email: true
+
+  # ...
 end
 ```
 
@@ -76,7 +81,8 @@ At first we add our back-end validator code:
 
 ```ruby
 # app/models/user.rb
-class User
+
+class User < ApplicationRecord
   # ...
 
   validates :zipcode, zipcode: true
@@ -85,11 +91,12 @@ class User
 end
 
 # app/validators/zipcode_validator.rb
+
 class ZipcodeValidator < ActiveModel::EachValidator
-  def validate_each(record, attr_name, value)
+  def validate_each(record, attribute, value)
     return if Zipcode.where(id: value).exists?
 
-    record.errors.add attr_name, options.merge(value: value)
+    record.errors[attribute] << options[:message]
   end
 end
 ```
@@ -97,6 +104,8 @@ end
 Of course we still need to add the i18n message:
 
 ```yaml
+# config/locales/en.yml
+
 en:
   errors:
     messages:
@@ -126,6 +135,7 @@ Now the extra step for adding a remote validator is to add an endpoint in our ap
 
 ```ruby
 # app/controllers/validators/validators_controller.rb
+
 module Validators
   class ValidatorsController < ApplicationController
     # Please note that you may need to expose this endpoint to the public
@@ -157,3 +167,6 @@ In the JavaScript we set the 'id' in the params to the value of the zipcode inpu
 Please note that the endpoint may need to be protected by [rack-attack](https://github.com/kickstarter/rack-attack), works differently if the resources to check have been persisted and could allow information disclosure.
 
 This solution is not recommended for a uniqueness validator.
+
+Ref:
+- https://guides.rubyonrails.org/active_record_validations.html#custom-validators
