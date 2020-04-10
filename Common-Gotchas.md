@@ -8,6 +8,10 @@ If you accidentally use :true instead of true your client side validations will 
 
 "settings is undefined"
 
+### Use :symbol attribute names
+
+When using `f.text_field "name"`, despite field properly rendered, validations aren't loaded for this field. You have to use `f.text_field :name`
+
 ### Conflicts with formatted_form
 
 If the formatted_form gem is anywhere in your Gemfile.lock, your validations will not fire. This is because path_to_formatted_form_gem/lib/formatted_form/engine.rb has this line:
