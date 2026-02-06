@@ -1,4 +1,4 @@
-This is an example implementation, you may require more checks:
+This is an example implementation, you may require more checks, in example if a navbar is present or if the layout is different:
 
 ```js
 ClientSideValidations.callbacks.form.fail = function($form, eventData) {
